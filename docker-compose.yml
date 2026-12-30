@@ -1,6 +1,96 @@
 name: securestream
 
 services:
+
+  reconciler:
+    build: .
+    restart: unless-stopped
+    command: ["python", "-m", "worker.reconciler"]
+    environment:
+      DB_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB}
+      DB_WORKER_USER: ${DB_WORKER_USER}
+      DB_WORKER_PASSWORD: ${DB_WORKER_PASSWORD:?Worker password required}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Redis password required}
+      RECONCILE_INTERVAL_SECONDS: ${RECONCILE_INTERVAL_SECONDS:-60}
+      QUEUED_STALE_SECONDS: 120
+      RUNNING_STALE_SECONDS: 120
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,time; assert time.time()-os.stat('/tmp/reconciler-heartbeat').st_mtime < 180"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+
+  worker:
+    build: .
+    restart: unless-stopped
+    command:
+      - celery
+      - -A
+      - worker.celery_app:celery_app
+      - worker
+      - --loglevel=INFO
+      - --concurrency=${WORKER_CONCURRENCY:-4}
+    environment:
+      DB_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB}
+      DB_WORKER_USER: ${DB_WORKER_USER}
+      DB_WORKER_PASSWORD: ${DB_WORKER_PASSWORD:?Worker password required}
+      GENERATION_MIN_SECONDS: ${GENERATION_MIN_SECONDS:-30}
+      GENERATION_MAX_SECONDS: ${GENERATION_MAX_SECONDS:-90}
+      MAX_JOB_RETRIES: ${MAX_JOB_RETRIES:-3}
+      OUTPUT_DIR: /srv/app/outputs
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Redis password required}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - private_outputs:/srv/app/outputs
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A worker.celery_app:celery_app inspect ping -d celery@$$HOSTNAME --timeout=5 | grep -q pong"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    user: redis
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Redis password required}
+    command:
+      - sh
+      - -ec
+      - 'exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"'
+    volumes:
+      - redis_data:/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDIS_PASSWORD\" redis-cli ping | grep -qx PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped
@@ -33,6 +123,9 @@ services:
     restart: unless-stopped
 
     environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Redis password required}
       APP_NAME: ${APP_NAME}
       APP_ENV: ${APP_ENV}
       DB_HOST: postgres
@@ -52,6 +145,8 @@ services:
       postgres:
         condition: service_healthy
 
+    volumes:
+      - private_outputs:/srv/app/outputs:ro
     networks:
       - backend
       - edge
@@ -73,4 +168,6 @@ networks:
   edge:
 
 volumes:
+  private_outputs:
+  redis_data:
   postgres_data:

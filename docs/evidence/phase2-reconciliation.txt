@@ -1,0 +1,18 @@
+FIXTURE | Stale queued job created
+FIXTURE | Abandoned running job created
+FIXTURE | Two credits reserved
+STATE | {"queued_state": "queued", "running_state": "running", "balance": 100, "reserved": 2, "captures": 0, "releases": 0}
+STATE | {"queued_state": "queued", "running_state": "failed", "balance": 100, "reserved": 1, "captures": 0, "releases": 1}
+STATE | {"queued_state": "running", "running_state": "failed", "balance": 100, "reserved": 1, "captures": 0, "releases": 1}
+STATE | {"queued_state": "succeeded", "running_state": "failed", "balance": 99, "reserved": 0, "captures": 1, "releases": 1}
+PASS | Missing queue message recovered | succeeded
+PASS | Abandoned job finalized | failed
+PASS | Final credit balance | 99
+PASS | Remaining reserved credits | 0
+PASS | Exactly one credit captured | 1
+PASS | Exactly one credit released | 1
+METRIC | Total fixture recovery time | 70.54s
+INFO:__main__:Reconciliation completed requeued=0 released=0
+PASS | Repeated reconciliation causes no double settlement | {'queued_state': 'succeeded', 'running_state': 'failed', 'balance': 99, 'reserved': 0, 'captures': 1, 'releases': 1}
+
+All reconciliation tests passed.

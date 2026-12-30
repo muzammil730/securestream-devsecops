@@ -28,3 +28,16 @@ the final submission.
 | Phase 0 | Planning and repository setup guidance | Environment checked and repository initialized |
 
 This document will be updated throughout development.
+
+## Phase 2 - Background processing
+
+ChatGPT assisted with Celery, Redis, asynchronous APIs,
+atomic credit transactions, reconciliation, frontend integration,
+and integration test scripts.
+
+Candidate verification:
+- Executed Docker builds and container health checks.
+- Ran generation and credit safety integration tests.
+- Ran controlled abandoned-job reconciliation tests.
+- Verified browser generation and downloaded JSON output.
+- Reviewed measured results and saved actual test evidence.

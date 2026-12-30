@@ -17,6 +17,10 @@ COPY --chown=10001:10001 app/ ./app/
 
 COPY --chown=10001:10001 frontend/ ./frontend/
 
+COPY --chown=10001:10001 worker/ ./worker/
+
+RUN install -d -m 0700 -o 10001 -g 10001 /srv/app/outputs
+
 USER 10001:10001
 
 EXPOSE 8000

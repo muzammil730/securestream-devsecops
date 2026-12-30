@@ -1,0 +1,56 @@
+PASS | Test user registration | 201
+PASS | Test user login | 200
+PASS | Test user registration | 201
+PASS | Test user login | 200
+PASS | Initial credit balance | 100
+METRIC | Concurrent API submission | 0.083s
+PASS | Asynchronous response under 10s | True
+PASS | Duplicate job ID | 063294f8-dc93-4613-9d99-e0bc90d21c48
+PASS | Credit not deducted prematurely | 100
+PASS | Exactly one credit reserved | 1
+PASS | Available credits | 99
+PASS | Conflicting idempotency key rejected | 409
+PASS | Cross-user job access denied | 404
+PASS | Cross-user output access denied | 404
+PASS | Other user's job list status | 200
+PASS | Other user's private job list | 0
+STATE | success | queued | attempt=0
+STATE | transient_failure | queued | attempt=0
+STATE | permanent_failure | queued | attempt=0
+STATE | success | running | attempt=1
+STATE | transient_failure | running | attempt=1
+STATE | permanent_failure | running | attempt=1
+STATE | permanent_failure | queued | attempt=1
+STATE | permanent_failure | running | attempt=2
+STATE | transient_failure | queued | attempt=1
+STATE | transient_failure | running | attempt=2
+STATE | success | succeeded | attempt=1
+STATE | permanent_failure | queued | attempt=2
+STATE | transient_failure | succeeded | attempt=2
+STATE | permanent_failure | running | attempt=3
+STATE | permanent_failure | queued | attempt=3
+STATE | permanent_failure | running | attempt=4
+STATE | permanent_failure | failed | attempt=4
+PASS | Successful generation | succeeded
+PASS | Success attempts | 1
+PASS | Transient failure recovered | succeeded
+PASS | Transient retry attempts | 2
+PASS | Permanent failure | failed
+PASS | Maximum total attempts | 4
+PASS | Two successful jobs charged | 98
+PASS | All reservations settled | 0
+PASS | Failed job credit released | 98
+PASS | Owner output download | 200
+PASS | Output ownership | 063294f8-dc93-4613-9d99-e0bc90d21c48
+PASS | Output type | simulated_video_generation
+PASS | Completed output access denied to another user | 404
+PASS | Manual retry creates new job | True
+STATE | manual_retry | running | attempt=1
+STATE | manual_retry | succeeded | attempt=1
+PASS | Manual retry succeeds | succeeded
+PASS | Manual retry linked to failed job | 0fce3a97-7d3d-440f-83af-2cdc343df1b0
+PASS | Final credit balance | 97
+PASS | Final reserved credits | 0
+PASS | Other user's credits unaffected | 100
+
+All generation and credit safety tests passed.
