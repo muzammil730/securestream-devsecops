@@ -17,8 +17,8 @@
 - [x] Architecture and attack-surface outline
 - [x] WSL Docker and Python verification
 - [x] Gitleaks CI workflow
-- [ ] Initial commit and push
-- [ ] Successful CI run
+- [x] Initial commit and push
+- [x] Successful CI run
 
 ## Remaining Phases
 - [ ] Phase 1: Authentication, Database and RLS
@@ -31,4 +31,4 @@
 - [ ] Phase 8: Documentation and Submission
 
 ## Current Status
-Phase 0 - In Progress
+Phase 0 - Completed
