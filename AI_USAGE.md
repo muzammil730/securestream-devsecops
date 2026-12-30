@@ -41,3 +41,17 @@ Candidate verification:
 - Ran controlled abandoned-job reconciliation tests.
 - Verified browser generation and downloaded JSON output.
 - Reviewed measured results and saved actual test evidence.
+
+## Phase 3 - Infrastructure and deployment
+
+ChatGPT assisted with reverse proxy configuration, deployment
+automation, release snapshots, rollback scripts and isolated
+deployment testing.
+
+Candidate verification:
+- Verified Nginx non-root execution and security headers.
+- Executed automated deployment.
+- Troubleshot the initial release tagging failure.
+- Verified rollback to identical baseline runtime images.
+- Verified unchanged database record counts.
+- Tested fresh installation, generation and credit settlement.

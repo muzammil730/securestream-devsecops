@@ -1,0 +1,221 @@
+PASS | Clean source copied without local secrets
+[1/5] Preparing environment
+PASS | Secure environment generated
+PASS | Environment permissions: 600
+[2/5] Validating Docker Compose
+[3/5] Building and starting services
+ Image securestream-clean-1798660966-reconciler Building 
+ Image securestream-clean-1798660966-worker Building 
+ Image securestream-clean-1798660966-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.43kB done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 607B 0.0s done
+#2 DONE 0.1s
+
+#3 [worker internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 2.3s
+
+#4 [reconciler internal] load .dockerignore
+#4 transferring context: 215B done
+#4 DONE 0.0s
+
+#5 [worker 1/9] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#5 resolve docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 0.0s done
+#5 DONE 0.0s
+
+#6 [api internal] load build context
+#6 transferring context: 46.04kB 0.0s done
+#6 DONE 0.1s
+
+#7 [worker 2/9] WORKDIR /srv/app
+#7 CACHED
+
+#8 [worker 3/9] COPY requirements.txt .
+#8 CACHED
+
+#9 [worker 4/9] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [worker 5/9] RUN groupadd --gid 10001 appuser &&     useradd --uid 10001 --gid 10001     --create-home appuser
+#10 CACHED
+
+#11 [reconciler 6/9] COPY --chown=10001:10001 app/ ./app/
+#11 DONE 0.1s
+
+#12 [worker 7/9] COPY --chown=10001:10001 frontend/ ./frontend/
+#12 DONE 0.1s
+
+#13 [worker 8/9] COPY --chown=10001:10001 worker/ ./worker/
+#13 DONE 0.1s
+
+#14 [reconciler 9/9] RUN install -d -m 0700 -o 10001 -g 10001 /srv/app/outputs
+#14 DONE 0.9s
+
+#15 [reconciler] exporting to image
+#15 exporting layers
+#15 exporting layers 0.4s done
+#15 exporting manifest sha256:8c731de31e82dd1e7497590ea23698d31f06a4fc7af2e4a10dfac2178febca41 0.0s done
+#15 exporting config sha256:f351afe7432775448297c9ab779c2f8a14e35ca338eab17bde4942fd25f7a052 0.0s done
+#15 exporting attestation manifest sha256:98138cde0dc1ff0ca6ef9d72db792d6ecdd0862047c8250cbce2e56f4e7f6787
+#15 exporting attestation manifest sha256:98138cde0dc1ff0ca6ef9d72db792d6ecdd0862047c8250cbce2e56f4e7f6787 0.1s done
+#15 exporting manifest list sha256:015cf1f84a8e17cdcc683fbbae1f81776bd612c0a253f0e511e273d7ab706264 0.0s done
+#15 naming to docker.io/library/securestream-clean-1798660966-reconciler:latest 0.0s done
+#15 unpacking to docker.io/library/securestream-clean-1798660966-reconciler:latest
+#15 unpacking to docker.io/library/securestream-clean-1798660966-reconciler:latest 0.2s done
+#15 DONE 0.9s
+
+#16 [api] exporting to image
+#16 exporting layers 0.4s done
+#16 exporting manifest sha256:ae3aa9f7c4f36a5b0d9b13b1c445f35206cf14e0a02a9a2d1ec248ca68c515b0 0.0s done
+#16 exporting config sha256:d456db02040adb753a0addd961e5e2f666a4eed070d28d57881915c418c00a85 0.0s done
+#16 exporting attestation manifest sha256:23fcafee7222d41879fb4c8deda343358c174830b9b03dc0eb13b55990591d21 0.1s done
+#16 exporting manifest list sha256:8402700e3a03efd117e318df208f18e415d6d2afeb33703a52d1e573c6d02eec 0.0s done
+#16 naming to docker.io/library/securestream-clean-1798660966-api:latest 0.0s done
+#16 unpacking to docker.io/library/securestream-clean-1798660966-api:latest 0.2s done
+#16 DONE 0.8s
+
+#17 [worker] exporting to image
+#17 exporting layers 0.4s done
+#17 exporting manifest sha256:a7b9a9db87bd32dc7e160c1ae9880d59d919ccf9653379488a8d82b2ecfaa095 0.0s done
+#17 exporting config sha256:e2d3060448d08c43e5cbf0a3db039846397fbab2ff7c4d5c8c1d4471d41215c2 0.0s done
+#17 exporting attestation manifest sha256:21a9f3e077c10d0231a1f3f4802532919f05d96e437d19e54fa9ae49eb4b6747 0.0s done
+#17 exporting manifest list sha256:5c8ebb3566f26b050b6e3c606e08623af502ff2919e4e064cee95846b4d5ed0e 0.0s done
+#17 naming to docker.io/library/securestream-clean-1798660966-worker:latest done
+#17 unpacking to docker.io/library/securestream-clean-1798660966-worker:latest 0.2s done
+#17 DONE 0.8s
+
+#18 [worker] resolving provenance for metadata file
+#18 DONE 0.2s
+
+#19 [api] resolving provenance for metadata file
+#19 DONE 0.1s
+
+#20 [reconciler] resolving provenance for metadata file
+#20 DONE 0.1s
+ Image securestream-clean-1798660966-reconciler Built 
+ Image securestream-clean-1798660966-worker Built 
+ Image securestream-clean-1798660966-api Built 
+ Volume securestream-clean-1798660966_postgres_data Creating 
+ Volume securestream-clean-1798660966_postgres_data Creating 
+ Network securestream-clean-1798660966_edge Creating 
+ Network securestream-clean-1798660966_edge Creating 
+ Volume securestream-clean-1798660966_private_outputs Creating 
+ Volume securestream-clean-1798660966_private_outputs Creating 
+ Volume securestream-clean-1798660966_redis_data Creating 
+ Volume securestream-clean-1798660966_redis_data Creating 
+ Network securestream-clean-1798660966_backend Creating 
+ Network securestream-clean-1798660966_backend Creating 
+ Volume securestream-clean-1798660966_postgres_data Created 
+ Volume securestream-clean-1798660966_postgres_data Created 
+ Volume securestream-clean-1798660966_private_outputs Created 
+ Volume securestream-clean-1798660966_private_outputs Created 
+ Volume securestream-clean-1798660966_redis_data Created 
+ Volume securestream-clean-1798660966_redis_data Created 
+ Network securestream-clean-1798660966_edge Created 
+ Network securestream-clean-1798660966_edge Created 
+ Network securestream-clean-1798660966_backend Created 
+ Network securestream-clean-1798660966_backend Created 
+ Container securestream-clean-1798660966-redis-1 Creating 
+ Container securestream-clean-1798660966-postgres-1 Creating 
+ Container securestream-clean-1798660966-redis-1 Created 
+ Container securestream-clean-1798660966-postgres-1 Created 
+ Container securestream-clean-1798660966-worker-1 Creating 
+ Container securestream-clean-1798660966-api-1 Creating 
+ Container securestream-clean-1798660966-reconciler-1 Creating 
+ Container securestream-clean-1798660966-reconciler-1 Created 
+ Container securestream-clean-1798660966-api-1 Created 
+ Container securestream-clean-1798660966-nginx-1 Creating 
+ Container securestream-clean-1798660966-worker-1 Created 
+ Container securestream-clean-1798660966-nginx-1 Created 
+ Container securestream-clean-1798660966-redis-1 Starting 
+ Container securestream-clean-1798660966-postgres-1 Starting 
+ Container securestream-clean-1798660966-redis-1 Started 
+ Container securestream-clean-1798660966-postgres-1 Started 
+ Container securestream-clean-1798660966-redis-1 Waiting 
+ Container securestream-clean-1798660966-postgres-1 Waiting 
+ Container securestream-clean-1798660966-postgres-1 Waiting 
+ Container securestream-clean-1798660966-redis-1 Waiting 
+ Container securestream-clean-1798660966-postgres-1 Waiting 
+ Container securestream-clean-1798660966-redis-1 Healthy 
+ Container securestream-clean-1798660966-postgres-1 Healthy 
+ Container securestream-clean-1798660966-postgres-1 Healthy 
+ Container securestream-clean-1798660966-api-1 Starting 
+ Container securestream-clean-1798660966-redis-1 Healthy 
+ Container securestream-clean-1798660966-reconciler-1 Starting 
+ Container securestream-clean-1798660966-postgres-1 Healthy 
+ Container securestream-clean-1798660966-worker-1 Starting 
+ Container securestream-clean-1798660966-reconciler-1 Started 
+ Container securestream-clean-1798660966-api-1 Started 
+ Container securestream-clean-1798660966-api-1 Waiting 
+ Container securestream-clean-1798660966-worker-1 Started 
+ Container securestream-clean-1798660966-api-1 Healthy 
+ Container securestream-clean-1798660966-nginx-1 Starting 
+ Container securestream-clean-1798660966-nginx-1 Started 
+ Container securestream-clean-1798660966-worker-1 Waiting 
+ Container securestream-clean-1798660966-redis-1 Waiting 
+ Container securestream-clean-1798660966-postgres-1 Waiting 
+ Container securestream-clean-1798660966-api-1 Waiting 
+ Container securestream-clean-1798660966-nginx-1 Waiting 
+ Container securestream-clean-1798660966-reconciler-1 Waiting 
+ Container securestream-clean-1798660966-worker-1 Healthy 
+ Container securestream-clean-1798660966-redis-1 Healthy 
+ Container securestream-clean-1798660966-postgres-1 Healthy 
+ Container securestream-clean-1798660966-api-1 Healthy 
+ Container securestream-clean-1798660966-reconciler-1 Healthy 
+ Container securestream-clean-1798660966-nginx-1 Healthy 
+[4/5] Checking service status
+NAME                                         IMAGE                                      COMMAND                  SERVICE      CREATED          STATUS                    PORTS
+securestream-clean-1798660966-api-1          securestream-clean-1798660966-api          "uvicorn app.main:ap…"   api          28 seconds ago   Up 19 seconds (healthy)   8000/tcp
+securestream-clean-1798660966-nginx-1        nginxinc/nginx-unprivileged:1.28-alpine    "/docker-entrypoint.…"   nginx        28 seconds ago   Up 6 seconds (healthy)    127.0.0.1:18080->8080/tcp
+securestream-clean-1798660966-postgres-1     postgres:16-alpine                         "docker-entrypoint.s…"   postgres     29 seconds ago   Up 26 seconds (healthy)   5432/tcp
+securestream-clean-1798660966-reconciler-1   securestream-clean-1798660966-reconciler   "python -m worker.re…"   reconciler   28 seconds ago   Up 19 seconds (healthy)   8000/tcp
+securestream-clean-1798660966-redis-1        redis:7.4-alpine                           "docker-entrypoint.s…"   redis        29 seconds ago   Up 26 seconds (healthy)   6379/tcp
+securestream-clean-1798660966-worker-1       securestream-clean-1798660966-worker       "celery -A worker.ce…"   worker       28 seconds ago   Up 19 seconds (healthy)   8000/tcp
+[5/5] Verifying application health
+{"status":"healthy","database":"connected"}
+SUCCESS | SecureStream deployment completed
+PASS | Fresh secure environment generated
+PASS | Fresh database registration
+PASS | Authentication on clean deployment
+PASS | Fresh job accepted
+PASS | Fresh worker generation completed
+PASS | Private output verified
+PASS | Credit settlement verified
+SUCCESS | Clean deployment test completed
+ Container securestream-clean-1798660966-worker-1 Stopping 
+ Container securestream-clean-1798660966-nginx-1 Stopping 
+ Container securestream-clean-1798660966-reconciler-1 Stopping 
+ Container securestream-clean-1798660966-nginx-1 Stopped 
+ Container securestream-clean-1798660966-nginx-1 Removing 
+ Container securestream-clean-1798660966-nginx-1 Removed 
+ Container securestream-clean-1798660966-api-1 Stopping 
+ Container securestream-clean-1798660966-reconciler-1 Stopped 
+ Container securestream-clean-1798660966-reconciler-1 Removing 
+ Container securestream-clean-1798660966-worker-1 Stopped 
+ Container securestream-clean-1798660966-worker-1 Removing 
+ Container securestream-clean-1798660966-reconciler-1 Removed 
+ Container securestream-clean-1798660966-worker-1 Removed 
+ Container securestream-clean-1798660966-api-1 Stopped 
+ Container securestream-clean-1798660966-api-1 Removing 
+ Container securestream-clean-1798660966-redis-1 Stopping 
+ Container securestream-clean-1798660966-api-1 Removed 
+ Container securestream-clean-1798660966-postgres-1 Stopping 
+ Container securestream-clean-1798660966-redis-1 Stopped 
+ Container securestream-clean-1798660966-redis-1 Removing 
+ Container securestream-clean-1798660966-redis-1 Removed 
+ Container securestream-clean-1798660966-postgres-1 Stopped 
+ Container securestream-clean-1798660966-postgres-1 Removing 
+ Container securestream-clean-1798660966-postgres-1 Removed 
+ Volume securestream-clean-1798660966_redis_data Removing 
+ Network securestream-clean-1798660966_edge Removing 
+ Volume securestream-clean-1798660966_postgres_data Removing 
+ Network securestream-clean-1798660966_backend Removing 
+ Volume securestream-clean-1798660966_private_outputs Removing 
+ Volume securestream-clean-1798660966_postgres_data Removed 
+ Volume securestream-clean-1798660966_private_outputs Removed 
+ Volume securestream-clean-1798660966_redis_data Removed 
+ Network securestream-clean-1798660966_edge Removed 
+ Network securestream-clean-1798660966_backend Removed 

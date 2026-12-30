@@ -1,0 +1,62 @@
+PASS | Baseline verified: api
+PASS | Baseline verified: worker
+PASS | Baseline verified: reconciler
+BASELINE | {"users" : 8, "jobs" : 7, "transactions" : 14}
+ Container securestream-api-1 Recreate 
+ Container securestream-api-1 Recreated 
+ Container securestream-api-1 Starting 
+ Container securestream-api-1 Started 
+ Container securestream-api-1 Waiting 
+ Container securestream-api-1 Healthy 
+PASS | Alternate API image deployed
+Restoring application release: v0.3.1
+ Container securestream-redis-1 Running 
+ Container securestream-postgres-1 Running 
+ Container securestream-nginx-1 Running 
+ Container securestream-worker-1 Recreate 
+ Container securestream-api-1 Recreate 
+ Container securestream-reconciler-1 Recreate 
+ Container securestream-api-1 Recreated 
+ Container securestream-reconciler-1 Recreated 
+ Container securestream-worker-1 Recreated 
+ Container securestream-postgres-1 Waiting 
+ Container securestream-redis-1 Waiting 
+ Container securestream-postgres-1 Waiting 
+ Container securestream-postgres-1 Waiting 
+ Container securestream-redis-1 Waiting 
+ Container securestream-redis-1 Healthy 
+ Container securestream-postgres-1 Healthy 
+ Container securestream-api-1 Starting 
+ Container securestream-redis-1 Healthy 
+ Container securestream-postgres-1 Healthy 
+ Container securestream-worker-1 Starting 
+ Container securestream-postgres-1 Healthy 
+ Container securestream-reconciler-1 Starting 
+ Container securestream-worker-1 Started 
+ Container securestream-api-1 Started 
+ Container securestream-api-1 Waiting 
+ Container securestream-reconciler-1 Started 
+ Container securestream-api-1 Healthy 
+ Container securestream-postgres-1 Waiting 
+ Container securestream-api-1 Waiting 
+ Container securestream-nginx-1 Waiting 
+ Container securestream-reconciler-1 Waiting 
+ Container securestream-worker-1 Waiting 
+ Container securestream-redis-1 Waiting 
+ Container securestream-redis-1 Healthy 
+ Container securestream-reconciler-1 Healthy 
+ Container securestream-nginx-1 Healthy 
+ Container securestream-api-1 Healthy 
+ Container securestream-postgres-1 Healthy 
+ Container securestream-worker-1 Healthy 
+PASS | Restored exact image: api
+PASS | Restored exact image: worker
+PASS | Restored exact image: reconciler
+SUCCESS | Rollback completed: v0.3.1
+PASS | Original runtime image restored: api
+PASS | Original runtime image restored: worker
+PASS | Original runtime image restored: reconciler
+AFTER | {"users" : 8, "jobs" : 7, "transactions" : 14}
+PASS | Database record counts preserved
+{"status":"healthy","database":"connected"}
+SUCCESS | Rollback drill completed
