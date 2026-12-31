@@ -190,6 +190,10 @@ def generate(
 
     db.commit()
 
+    from app.observability import log_job_accepted
+
+    log_job_accepted(job_id, request.state.request_id)
+
     background_tasks.add_task(dispatch_job, job_id)
 
     return result

@@ -1,0 +1,93 @@
+START | 2026-12-31T07:52:17Z
+PASS | Frontend healthy before incident
+PASS | Wrong generation API URL injected into temporary copy
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 135B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/securestream-api:phase4-known-good
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 10.50kB done
+#4 DONE 0.1s
+
+#5 [1/2] FROM docker.io/library/securestream-api:phase4-known-good@sha256:869d7c715fadf6d21ce2831eb96c60066889f901d9b8fc9aeb9922cbb924e01e
+#5 resolve docker.io/library/securestream-api:phase4-known-good@sha256:869d7c715fadf6d21ce2831eb96c60066889f901d9b8fc9aeb9922cbb924e01e 0.1s done
+#5 DONE 0.2s
+
+#6 [2/2] COPY --chown=10001:10001 app.js /srv/app/frontend/app.js
+#6 DONE 0.1s
+
+#7 exporting to image
+#7 exporting layers 0.1s done
+#7 exporting manifest sha256:ad3f40cfedd71481cb53f7a964842a39cd8b0c69fbc89e33de72cb7f0d06d3ec 0.1s done
+#7 exporting config sha256:4b39ca69258f83657f55f4bb622d95d74a0dde54fae681f1408515cb0aaf1389 0.0s done
+#7 exporting attestation manifest sha256:0e97b523634a7449d9b21416f1cf7db361f224e8add2f0acd082b887cbe23cd7
+#7 exporting attestation manifest sha256:0e97b523634a7449d9b21416f1cf7db361f224e8add2f0acd082b887cbe23cd7 0.0s done
+#7 exporting manifest list sha256:2a0a12a14bfae3e863907cb2e71a3c33d9a26612e992d0a45ad8c4e69e44e1cd 0.0s done
+#7 naming to docker.io/library/securestream-api:phase4-wrong-url done
+#7 unpacking to docker.io/library/securestream-api:phase4-wrong-url 0.1s done
+#7 DONE 0.5s
+DEPLOY | 2026-12-31T07:52:21Z
+ Container securestream-api-1 Recreate
+ Container securestream-api-1 Recreated
+ Container securestream-api-1 Starting
+ Container securestream-api-1 Started
+ Container securestream-api-1 Waiting
+ Container securestream-api-1 Healthy
+    const response = await fetch(`http://localhost:8000/api${path}`, {
+PASS | Broken frontend deployed and served
+{"status":"healthy","database":"connected"}
+PASS | Backend remains healthy despite frontend defect
+WAITING | Elapsed: 19.7s
+WAITING | Elapsed: 24.7s
+WAITING | Elapsed: 29.7s
+WAITING | Elapsed: 34.7s
+WAITING | Elapsed: 39.7s
+WAITING | Elapsed: 44.7s
+WAITING | Elapsed: 49.7s
+WAITING | Elapsed: 54.7s
+WAITING | Elapsed: 59.7s
+WAITING | Elapsed: 64.7s
+WAITING | Elapsed: 69.8s
+WAITING | Elapsed: 74.8s
+WAITING | Elapsed: 79.8s
+WAITING | Elapsed: 84.8s
+WAITING | Elapsed: 89.8s
+WAITING | Elapsed: 94.8s
+WAITING | Elapsed: 99.8s
+WAITING | Elapsed: 104.8s
+WAITING | Elapsed: 109.9s
+ALERT FIRED | 2026-12-31T07:54:15.939636+00:00
+ALERT NAME | SecureStreamFrontendJourneyFailed
+SEVERITY | critical
+DETECTION TIME | 114.94 seconds
+PASS | Incident detected within five minutes
+SYNTHETIC | Incident-stage browser failures
+{"timestamp": "2026-12-31T07:52:50.105371+00:00", "service": "synthetic", "event": "synthetic_failed", "stage": "frontend_login", "error_type": "TimeoutError", "consecutive_failures": 1}
+{"timestamp": "2026-12-31T07:53:47.999107+00:00", "service": "synthetic", "event": "synthetic_failed", "stage": "frontend_generation_request", "error_type": "TimeoutError", "consecutive_failures": 2}
+{"status":"healthy","database":"connected"}
+PASS | Backend healthy when frontend alert fired
+ROLLBACK | Restoring known-good API image
+ Container securestream-api-1 Recreate
+ Container securestream-api-1 Recreated
+ Container securestream-api-1 Starting
+ Container securestream-api-1 Started
+ Container securestream-api-1 Waiting
+ Container securestream-api-1 Healthy
+ROLLBACK | Restoring known-good API image
+ Container securestream-api-1 Recreate
+ Container securestream-api-1 Recreated
+ Container securestream-api-1 Starting
+ Container securestream-api-1 Started
+ Container securestream-api-1 Waiting
+ Container securestream-api-1 Healthy
+CRITICAL | Automatic restoration failed
+Restore configuration: /tmp/tmp.ThlM7RS8ch/restore.yml

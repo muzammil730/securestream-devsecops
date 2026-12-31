@@ -1,0 +1,6 @@
+TARGET | api | UP
+TARGET | synthetic | UP
+TARGET | worker | UP
+METRIC | securestream_synthetic_success | 1.0
+METRIC | securestream_synthetic_consecutive_failures | 0.0
+PASS | Synthetic monitoring integration verified

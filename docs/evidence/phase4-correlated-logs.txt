@@ -1,0 +1,3 @@
+{"timestamp": "2026-12-31T07:17:10.391308+00:00", "level": "INFO", "service": "worker", "event": "generation_started", "job_id": "fb1705a0-7578-4311-a08e-59347e1a0021", "request_id": "ac96a01fa4ba3b2b0f2627e886261462", "attempt": 1}
+{"timestamp": "2026-12-31T07:17:44.406723+00:00", "level": "INFO", "service": "worker", "event": "generation_completed", "job_id": "fb1705a0-7578-4311-a08e-59347e1a0021", "request_id": "ac96a01fa4ba3b2b0f2627e886261462"}
+{"timestamp": "2026-12-31T07:17:08.228536+00:00", "level": "INFO", "service": "api", "event": "job_accepted", "job_id": "fb1705a0-7578-4311-a08e-59347e1a0021", "request_id": "ac96a01fa4ba3b2b0f2627e886261462"}

@@ -11,6 +11,7 @@ from sqlalchemy import text
 from worker.celery_app import celery_app
 from worker.database import get_worker_engine
 from worker.tasks import finish_job
+from worker.metrics import start_metrics
 
 
 logging.basicConfig(level=logging.INFO)
@@ -120,6 +121,8 @@ def main():
     if "--once" in sys.argv:
         reconcile()
         return
+
+    start_metrics()
 
     while True:
         try:

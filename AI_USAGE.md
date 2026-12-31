@@ -55,3 +55,17 @@ Candidate verification:
 - Verified rollback to identical baseline runtime images.
 - Verified unchanged database record counts.
 - Tested fresh installation, generation and credit settlement.
+
+## Phase 4 - Monitoring and Incident Detection
+
+AI assistance was used for Prometheus configuration,
+PromQL queries, Grafana dashboard provisioning,
+Alertmanager rules, structured logging, Playwright
+synthetic browser monitoring and incident drill scripts.
+
+The developer executed and verified the implementation
+locally, inspected actual browser results, reviewed
+container logs, reproduced failures and validated fixes.
+
+All recorded measurements were obtained from actual
+local test executions.

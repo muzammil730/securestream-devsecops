@@ -1,0 +1,14 @@
+title = "SecureStream Secret Scanning"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Verified non-secret Docker incident simulation image tag"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^phase4-wrong-url$''']
+paths = [
+    '''^scripts/frontend-incident-drill\.sh$''',
+    '''^docs/evidence/phase4-frontend-incident(-initial)?\.txt$'''
+]

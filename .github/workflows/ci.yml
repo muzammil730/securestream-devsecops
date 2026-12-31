@@ -25,4 +25,4 @@ jobs:
           docker run --rm --network=none \
             -v "$PWD:/repo:ro" \
             ghcr.io/gitleaks/gitleaks:v8.28.0 \
-            git /repo --redact --verbose
+            git /repo --config /repo/.gitleaks.toml --redact --verbose

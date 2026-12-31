@@ -1,0 +1,9 @@
+#8 17.58 BEWARE: your OS is not officially supported by Playwright; installing dependencies for ubuntu20.04-x64 as a fallback.
+#8 22.97 E: Package 'ttf-unifont' has no installation candidate
+#8 22.98 E: Package 'ttf-ubuntu-font-family' has no installation candidate
+#8 22.99 Failed to install browsers
+#8 22.99 Error: Installation process exited with code: 100
+22.97 E: Package 'ttf-unifont' has no installation candidate
+22.98 E: Package 'ttf-ubuntu-font-family' has no installation candidate
+22.99 Failed to install browsers
+22.99 Error: Installation process exited with code: 100

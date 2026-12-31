@@ -32,6 +32,10 @@ app.include_router(auth_router)
 from app.routes.jobs import router as jobs_router
 app.include_router(jobs_router)
 
+from app.observability import install_observability
+install_observability(app)
+
+
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
 app.mount(

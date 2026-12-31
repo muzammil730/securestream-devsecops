@@ -1,0 +1,88 @@
+groups:
+  - name: securestream-operational
+    rules:
+      - alert: SecureStreamAPIDown
+        expr: up{job="api"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "SecureStream API is unavailable"
+          action: "Check API container, database and deployment logs."
+
+      - alert: SecureStreamWorkerDown
+        expr: securestream_worker_up == 0 or absent(securestream_worker_up)
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Generation worker is unavailable"
+          action: "Check worker health, Redis connectivity and worker logs."
+
+      - alert: SecureStreamQueueBacklog
+        expr: securestream_queue_length > 20
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Generation queue backlog exceeds 20 jobs"
+          action: "Check worker capacity and processing latency."
+
+      - alert: SecureStreamHighAPIErrorRate
+        expr: |
+          (
+            sum(rate(securestream_http_requests_total{status=~"5.."}[2m]))
+            /
+            clamp_min(sum(rate(securestream_http_requests_total[2m])), 0.001)
+          ) > 0.05
+          and
+          sum(increase(securestream_http_requests_total[2m])) >= 5
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "API server error rate exceeds 5 percent"
+          action: "Inspect request logs and recent deployments."
+
+  - name: securestream-security
+    rules:
+      - alert: SecureStreamRepeatedUnauthorizedAccess
+        expr: sum(increase(securestream_http_requests_total{status=~"401|403"}[2m])) > 10
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Repeated unauthorized API requests detected"
+          action: "Investigate authentication failures and edge access logs."
+
+      - alert: SecureStreamAbnormalRequestVolume
+        expr: sum(rate(securestream_http_requests_total[1m])) > 10
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Unusually high API request volume"
+          action: "Check for automated abuse or legitimate load testing."
+
+  - name: securestream-synthetic
+    rules:
+      - alert: SecureStreamFrontendJourneyFailed
+        expr: securestream_synthetic_consecutive_failures >= 2
+        labels:
+          severity: critical
+        annotations:
+          summary: "SecureStream frontend generation journey failed"
+          description: "Two consecutive automated browser journeys failed."
+          action: "Check frontend API URL, browser network errors and recent deployment. Roll back if necessary."
+
+      - alert: SecureStreamSyntheticMonitorUnavailable
+        expr: |
+          up{job="synthetic"} == 0
+          or absent(up{job="synthetic"})
+          or (time() - securestream_synthetic_last_run_timestamp_seconds > 150)
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Synthetic browser monitor unavailable or stale"
+          action: "Check synthetic container health, browser dependencies and monitoring connectivity."

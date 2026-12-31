@@ -13,6 +13,8 @@ from worker.celery_app import celery_app
 from worker.database import get_worker_engine
 
 
+from worker.job_logging import emit_job_event
+
 logger = logging.getLogger(__name__)
 
 MIN_SECONDS = int(os.getenv("GENERATION_MIN_SECONDS", "30"))
@@ -166,13 +168,10 @@ def generate_job(job_id):
     job = claim_job(job_id, lease)
 
     if job is None:
-        logger.info("Duplicate or finalized job skipped: %s", job_id)
+        emit_job_event("duplicate_job_skipped", job_id)
         return
 
-    logger.info(
-        "Generation started job_id=%s request_id=%s attempt=%s",
-        job_id, job["request_id"], job["attempts"]
-    )
+    emit_job_event("generation_started", job_id, job["request_id"], attempt=job["attempts"])
 
     try:
         duration = random.randint(MIN_SECONDS, MAX_SECONDS)
@@ -209,10 +208,7 @@ def generate_job(job_id):
             json.dump(output, file, indent=2)
 
     except Exception as exc:
-        logger.warning(
-            "Generation failed job_id=%s request_id=%s error_type=%s",
-            job_id, job["request_id"], type(exc).__name__
-        )
+        emit_job_event("generation_failed", job_id, job["request_id"], level="WARNING", error_type=type(exc).__name__)
 
         if job["attempts"] <= MAX_RETRIES:
             if mark_retry(job_id, lease):
@@ -222,9 +218,7 @@ def generate_job(job_id):
                         countdown=5,
                     )
                 except Exception:
-                    logger.error(
-                        "Retry dispatch failed job_id=%s", job_id
-                    )
+                    emit_job_event("retry_dispatch_failed", job_id, job["request_id"], level="ERROR")
         else:
             finish_job(
                 job_id,
@@ -236,7 +230,4 @@ def generate_job(job_id):
         return
 
     if finish_job(job_id, lease, "succeeded", output=filename):
-        logger.info(
-            "Generation completed job_id=%s request_id=%s",
-            job_id, job["request_id"]
-        )
+        emit_job_event("generation_completed", job_id, job["request_id"])
