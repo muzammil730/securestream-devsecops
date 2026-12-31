@@ -1,0 +1,150 @@
+2026-12-31T17:19:32Z
+securestream-load-worker-1 | CPU=0.23% | RAM=278.3MiB / 3.743GiB
+securestream-load-nginx-1 | CPU=0.63% | RAM=9.527MiB / 3.743GiB
+securestream-load-waf-1 | CPU=26.55% | RAM=44.71MiB / 3.743GiB
+securestream-load-reconciler-1 | CPU=0.01% | RAM=73.06MiB / 3.743GiB
+securestream-load-api-1 | CPU=53.62% | RAM=148.4MiB / 3.743GiB
+securestream-load-redis-1 | CPU=0.48% | RAM=12.96MiB / 3.743GiB
+securestream-load-postgres-1 | CPU=23.69% | RAM=58.46MiB / 3.743GiB
+securestream-load-edge_metrics-1 | CPU=0.12% | RAM=24.3MiB / 3.743GiB
+securestream-load-prometheus-1 | CPU=0.47% | RAM=44.29MiB / 3.743GiB
+2026-12-31T17:20:05Z
+securestream-load-worker-1 | CPU=0.08% | RAM=390.3MiB / 3.743GiB
+securestream-load-nginx-1 | CPU=0.86% | RAM=9.93MiB / 3.743GiB
+securestream-load-waf-1 | CPU=9.98% | RAM=43.02MiB / 3.743GiB
+securestream-load-reconciler-1 | CPU=0.85% | RAM=71.13MiB / 3.743GiB
+securestream-load-api-1 | CPU=119.86% | RAM=182.5MiB / 3.743GiB
+securestream-load-redis-1 | CPU=16.81% | RAM=13.3MiB / 3.743GiB
+securestream-load-postgres-1 | CPU=1.02% | RAM=73.32MiB / 3.743GiB
+securestream-load-edge_metrics-1 | CPU=1.19% | RAM=23.84MiB / 3.743GiB
+securestream-load-prometheus-1 | CPU=2.03% | RAM=41.78MiB / 3.743GiB
+2026-12-31T17:20:40Z
+securestream-load-worker-1 | CPU=0.29% | RAM=390.2MiB / 3.743GiB
+securestream-load-nginx-1 | CPU=0.51% | RAM=10.18MiB / 3.743GiB
+securestream-load-waf-1 | CPU=6.06% | RAM=43.34MiB / 3.743GiB
+securestream-load-reconciler-1 | CPU=0.02% | RAM=70.79MiB / 3.743GiB
+securestream-load-api-1 | CPU=10.25% | RAM=169.4MiB / 3.743GiB
+securestream-load-redis-1 | CPU=0.73% | RAM=13.63MiB / 3.743GiB
+securestream-load-postgres-1 | CPU=10.03% | RAM=72.73MiB / 3.743GiB
+securestream-load-edge_metrics-1 | CPU=0.10% | RAM=23.82MiB / 3.743GiB
+securestream-load-prometheus-1 | CPU=0.51% | RAM=41.61MiB / 3.743GiB
+2026-12-31T17:21:12Z
+securestream-load-worker-1 | CPU=0.37% | RAM=391.8MiB / 3.743GiB
+securestream-load-nginx-1 | CPU=1.99% | RAM=10.25MiB / 3.743GiB
+securestream-load-waf-1 | CPU=2.57% | RAM=43.34MiB / 3.743GiB
+securestream-load-reconciler-1 | CPU=12.89% | RAM=75.54MiB / 3.743GiB
+securestream-load-api-1 | CPU=5.47% | RAM=169.4MiB / 3.743GiB
+securestream-load-redis-1 | CPU=0.70% | RAM=13.57MiB / 3.743GiB
+securestream-load-postgres-1 | CPU=1.16% | RAM=75.77MiB / 3.743GiB
+securestream-load-edge_metrics-1 | CPU=0.08% | RAM=23.81MiB / 3.743GiB
+securestream-load-prometheus-1 | CPU=0.07% | RAM=41.3MiB / 3.743GiB
+2026-12-31T17:21:44Z
+securestream-load-worker-1 | CPU=0.21% | RAM=391.4MiB / 3.743GiB
+securestream-load-nginx-1 | CPU=1.02% | RAM=10.32MiB / 3.743GiB
+securestream-load-waf-1 | CPU=6.09% | RAM=43.25MiB / 3.743GiB
+securestream-load-reconciler-1 | CPU=0.02% | RAM=70.78MiB / 3.743GiB
+securestream-load-api-1 | CPU=13.29% | RAM=169.3MiB / 3.743GiB
+securestream-load-redis-1 | CPU=1.12% | RAM=13.55MiB / 3.743GiB
+securestream-load-postgres-1 | CPU=2.64% | RAM=75.99MiB / 3.743GiB
+securestream-load-edge_metrics-1 | CPU=0.16% | RAM=23.8MiB / 3.743GiB
+securestream-load-prometheus-1 | CPU=1.34% | RAM=41.76MiB / 3.743GiB
+2026-12-31T17:22:17Z
+securestream-load-worker-1 | CPU=5.40% | RAM=391.9MiB / 3.743GiB
+securestream-load-nginx-1 | CPU=1.03% | RAM=10.16MiB / 3.743GiB
+securestream-load-waf-1 | CPU=4.00% | RAM=42.74MiB / 3.743GiB
+securestream-load-reconciler-1 | CPU=0.02% | RAM=70.78MiB / 3.743GiB
+securestream-load-api-1 | CPU=5.41% | RAM=169.5MiB / 3.743GiB
+securestream-load-redis-1 | CPU=4.89% | RAM=14.98MiB / 3.743GiB
+securestream-load-postgres-1 | CPU=29.45% | RAM=75.66MiB / 3.743GiB
+securestream-load-edge_metrics-1 | CPU=23.45% | RAM=28.29MiB / 3.743GiB
+securestream-load-prometheus-1 | CPU=0.62% | RAM=41.55MiB / 3.743GiB
+2026-12-31T17:22:51Z
+securestream-load-worker-1 | CPU=112.38% | RAM=426.5MiB / 3.743GiB
+securestream-load-nginx-1 | CPU=0.71% | RAM=9.902MiB / 3.743GiB
+securestream-load-waf-1 | CPU=1.37% | RAM=43.19MiB / 3.743GiB
+securestream-load-reconciler-1 | CPU=1.70% | RAM=70.78MiB / 3.743GiB
+securestream-load-api-1 | CPU=5.76% | RAM=169.3MiB / 3.743GiB
+securestream-load-redis-1 | CPU=0.69% | RAM=17.68MiB / 3.743GiB
+securestream-load-postgres-1 | CPU=13.68% | RAM=75.36MiB / 3.743GiB
+securestream-load-edge_metrics-1 | CPU=1.85% | RAM=24.23MiB / 3.743GiB
+securestream-load-prometheus-1 | CPU=0.19% | RAM=45.77MiB / 3.743GiB
+2026-12-31T17:23:24Z
+securestream-load-worker-1 | CPU=99.99% | RAM=427.9MiB / 3.743GiB
+securestream-load-nginx-1 | CPU=0.36% | RAM=9.848MiB / 3.743GiB
+securestream-load-waf-1 | CPU=4.69% | RAM=43.2MiB / 3.743GiB
+securestream-load-reconciler-1 | CPU=0.01% | RAM=70.72MiB / 3.743GiB
+securestream-load-api-1 | CPU=5.33% | RAM=169.5MiB / 3.743GiB
+securestream-load-redis-1 | CPU=8.13% | RAM=17.25MiB / 3.743GiB
+securestream-load-postgres-1 | CPU=2.01% | RAM=75.52MiB / 3.743GiB
+securestream-load-edge_metrics-1 | CPU=0.07% | RAM=24.2MiB / 3.743GiB
+securestream-load-prometheus-1 | CPU=1.25% | RAM=45.63MiB / 3.743GiB
+2026-12-31T17:23:57Z
+securestream-load-worker-1 | CPU=100.94% | RAM=421.9MiB / 3.743GiB
+securestream-load-nginx-1 | CPU=0.81% | RAM=9.645MiB / 3.743GiB
+securestream-load-waf-1 | CPU=7.05% | RAM=42.89MiB / 3.743GiB
+securestream-load-reconciler-1 | CPU=0.05% | RAM=71.01MiB / 3.743GiB
+securestream-load-api-1 | CPU=9.70% | RAM=169.5MiB / 3.743GiB
+securestream-load-redis-1 | CPU=0.70% | RAM=17.2MiB / 3.743GiB
+securestream-load-postgres-1 | CPU=3.28% | RAM=75.22MiB / 3.743GiB
+securestream-load-edge_metrics-1 | CPU=0.57% | RAM=24.23MiB / 3.743GiB
+securestream-load-prometheus-1 | CPU=0.19% | RAM=45.89MiB / 3.743GiB
+2026-12-31T17:24:29Z
+securestream-load-worker-1 | CPU=72.30% | RAM=393.2MiB / 3.743GiB
+securestream-load-nginx-1 | CPU=0.13% | RAM=9.664MiB / 3.743GiB
+securestream-load-waf-1 | CPU=0.93% | RAM=42.8MiB / 3.743GiB
+securestream-load-reconciler-1 | CPU=0.01% | RAM=70.77MiB / 3.743GiB
+securestream-load-api-1 | CPU=1.83% | RAM=169MiB / 3.743GiB
+securestream-load-redis-1 | CPU=0.95% | RAM=16.97MiB / 3.743GiB
+securestream-load-postgres-1 | CPU=1.08% | RAM=75.72MiB / 3.743GiB
+securestream-load-edge_metrics-1 | CPU=24.67% | RAM=36.1MiB / 3.743GiB
+securestream-load-prometheus-1 | CPU=0.00% | RAM=46.71MiB / 3.743GiB
+2026-12-31T17:25:01Z
+securestream-load-worker-1 | CPU=51.48% | RAM=393.4MiB / 3.743GiB
+securestream-load-nginx-1 | CPU=1.49% | RAM=9.883MiB / 3.743GiB
+securestream-load-waf-1 | CPU=1.77% | RAM=43.16MiB / 3.743GiB
+securestream-load-reconciler-1 | CPU=0.01% | RAM=70.77MiB / 3.743GiB
+securestream-load-api-1 | CPU=5.66% | RAM=169.2MiB / 3.743GiB
+securestream-load-redis-1 | CPU=7.36% | RAM=17.26MiB / 3.743GiB
+securestream-load-postgres-1 | CPU=1.45% | RAM=75.63MiB / 3.743GiB
+securestream-load-edge_metrics-1 | CPU=46.95% | RAM=24.41MiB / 3.743GiB
+securestream-load-prometheus-1 | CPU=0.94% | RAM=47.27MiB / 3.743GiB
+2026-12-31T17:25:33Z
+securestream-load-worker-1 | CPU=102.44% | RAM=417.6MiB / 3.743GiB
+securestream-load-nginx-1 | CPU=0.00% | RAM=9.406MiB / 3.743GiB
+securestream-load-waf-1 | CPU=0.00% | RAM=42.71MiB / 3.743GiB
+securestream-load-reconciler-1 | CPU=0.02% | RAM=70.75MiB / 3.743GiB
+securestream-load-api-1 | CPU=0.23% | RAM=169MiB / 3.743GiB
+securestream-load-redis-1 | CPU=0.79% | RAM=17.72MiB / 3.743GiB
+securestream-load-postgres-1 | CPU=0.31% | RAM=75.93MiB / 3.743GiB
+securestream-load-edge_metrics-1 | CPU=53.00% | RAM=24.62MiB / 3.743GiB
+securestream-load-prometheus-1 | CPU=0.03% | RAM=47.29MiB / 3.743GiB
+2026-12-31T17:26:08Z
+securestream-load-worker-1 | CPU=108.95% | RAM=424.7MiB / 3.743GiB
+securestream-load-nginx-1 | CPU=0.00% | RAM=9.531MiB / 3.743GiB
+securestream-load-waf-1 | CPU=0.00% | RAM=42.7MiB / 3.743GiB
+securestream-load-reconciler-1 | CPU=0.03% | RAM=70.75MiB / 3.743GiB
+securestream-load-api-1 | CPU=0.21% | RAM=169.2MiB / 3.743GiB
+securestream-load-redis-1 | CPU=22.03% | RAM=17.03MiB / 3.743GiB
+securestream-load-postgres-1 | CPU=12.54% | RAM=76.31MiB / 3.743GiB
+securestream-load-edge_metrics-1 | CPU=0.32% | RAM=24.27MiB / 3.743GiB
+securestream-load-prometheus-1 | CPU=0.32% | RAM=46.79MiB / 3.743GiB
+2026-12-31T17:26:41Z
+securestream-load-worker-1 | CPU=102.32% | RAM=418MiB / 3.743GiB
+securestream-load-nginx-1 | CPU=0.00% | RAM=9.574MiB / 3.743GiB
+securestream-load-waf-1 | CPU=0.00% | RAM=42.77MiB / 3.743GiB
+securestream-load-reconciler-1 | CPU=0.10% | RAM=70.8MiB / 3.743GiB
+securestream-load-api-1 | CPU=0.16% | RAM=169.7MiB / 3.743GiB
+securestream-load-redis-1 | CPU=0.74% | RAM=17.12MiB / 3.743GiB
+securestream-load-postgres-1 | CPU=1.30% | RAM=75.67MiB / 3.743GiB
+securestream-load-edge_metrics-1 | CPU=0.01% | RAM=24.2MiB / 3.743GiB
+securestream-load-prometheus-1 | CPU=0.00% | RAM=46.92MiB / 3.743GiB
+2026-12-31T17:27:13Z
+securestream-load-worker-1 | CPU=105.94% | RAM=413.2MiB / 3.743GiB
+securestream-load-nginx-1 | CPU=0.00% | RAM=9.309MiB / 3.743GiB
+securestream-load-waf-1 | CPU=0.00% | RAM=42.52MiB / 3.743GiB
+securestream-load-reconciler-1 | CPU=0.01% | RAM=70.7MiB / 3.743GiB
+securestream-load-api-1 | CPU=0.19% | RAM=169.2MiB / 3.743GiB
+securestream-load-redis-1 | CPU=0.63% | RAM=17.14MiB / 3.743GiB
+securestream-load-postgres-1 | CPU=0.00% | RAM=75.89MiB / 3.743GiB
+securestream-load-edge_metrics-1 | CPU=0.01% | RAM=24.87MiB / 3.743GiB
+securestream-load-prometheus-1 | CPU=0.00% | RAM=46.64MiB / 3.743GiB

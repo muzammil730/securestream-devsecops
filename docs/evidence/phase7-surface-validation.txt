@@ -1,0 +1,17 @@
+PASS | Frontend inspection | /
+PASS | Frontend inspection | /static/app.js
+PASS | Restricted path | /.env 403
+PASS | Restricted path | /metrics 404
+PASS | Restricted path | /docs 404
+PASS | Restricted path | /openapi.json 404
+PASS | Unauthorized access denied | /api/jobs
+PASS | Unauthorized access denied | /api/admin/stats
+PASS | Private service | api
+PASS | Private service | postgres
+PASS | Private service | redis
+PASS | Private service | worker
+PASS | Private service | reconciler
+PASS | Private service | waf
+PASS | Private service | edge_metrics
+METRIC | Scraping responses | {401: 16, 429: 14}
+SUCCESS | Attack surface verification completed

@@ -1,0 +1,7 @@
+PASS | phase7-baseline-k6.json | Tokens redacted: 50
+PASS | Performance metrics unchanged
+PASS | phase7-tuned-k6.json | Tokens redacted: 50
+PASS | Performance metrics unchanged
+PASS | phase7-preflight.json | Tokens redacted: 1
+PASS | Performance metrics unchanged
+SUCCESS | Benchmark evidence sanitized

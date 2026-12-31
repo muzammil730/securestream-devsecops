@@ -1,0 +1,5 @@
+===== BASELINE WORKER =====
+GENERATION_MIN_SECONDS=60
+GENERATION_MAX_SECONDS=60
+WORKER_CONCURRENCY=4
+["celery","-A","worker.celery_app:celery_app","worker","--loglevel=INFO","--concurrency=4"]

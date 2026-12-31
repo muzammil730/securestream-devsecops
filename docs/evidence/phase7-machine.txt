@@ -1,0 +1,8 @@
+===== BENCHMARK MACHINE =====
+CPU(s):                                  4
+Model name:                              Intel(R) Core(TM) i3-10110U CPU @ 2.10GHz
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.0Gi       129Mi       196Mi       2.0Gi       1.7Gi
+Swap:          1.0Gi       284Mi       739Mi
+6.18.33.2-microsoft-standard-WSL2
+Docker CPUs: 4 | Memory bytes: 4018786304
