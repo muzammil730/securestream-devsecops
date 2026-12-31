@@ -1,0 +1,190 @@
+name: SecureStream Release Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      approve_release:
+        description: Request reviewed release candidate
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    name: Secret and Dependency Security
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Gitleaks secret scan
+        run: |
+          docker run --rm --network=none \
+            --user "$(id -u):$(id -g)" \
+            -v "$PWD:/repo:ro" \
+            ghcr.io/gitleaks/gitleaks:v8.28.0 \
+            git /repo --config /repo/.gitleaks.toml --redact
+
+      - name: Python dependency audit
+        run: |
+          python3 -m venv "$RUNNER_TEMP/audit"
+          "$RUNNER_TEMP/audit/bin/pip" install pip-audit==2.10.1
+          "$RUNNER_TEMP/audit/bin/pip-audit" \
+            --strict --no-deps --disable-pip \
+            -r requirements.lock.txt
+
+  build_test:
+    name: Build, Container Scan and Integration Tests
+    needs: security
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    env:
+      COMPOSE_PROJECT_NAME: securestream-ci
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build release candidate
+        run: |
+          docker build -t securestream-ci:tested .
+          docker run --rm --network none \
+            --entrypoint python \
+            securestream-ci:tested -m pip check
+          docker run --rm --network none \
+            --entrypoint python securestream-ci:tested \
+            -c 'import os; assert os.getuid() != 0'
+
+      - name: Container vulnerability scan
+        run: |
+          mkdir -p "$RUNNER_TEMP/scan"
+          docker image save \
+            -o "$RUNNER_TEMP/scan/api.tar" \
+            securestream-ci:tested
+          docker run --rm \
+            -v "$RUNNER_TEMP/scan/api.tar:/scan/api.tar:ro" \
+            ghcr.io/aquasecurity/trivy:0.77.0 \
+            image --input /scan/api.tar \
+            --scanners vuln \
+            --severity MEDIUM,HIGH,CRITICAL \
+            --format json --exit-code 0 --timeout 10m \
+            > "$RUNNER_TEMP/scan/trivy.json"
+
+      - name: Enforce container security policy
+        run: |
+          python3 scripts/container-security-gate.py \
+            "$RUNNER_TEMP/scan/trivy.json"
+
+      - name: Retain vulnerability report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: container-security-report
+          path: ${{ runner.temp }}/scan/trivy.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Fresh infrastructure deployment
+        run: |
+          bash scripts/bootstrap-env.sh
+
+          cat > "$RUNNER_TEMP/ci-compose.yml" <<'YAML'
+          services:
+            api:
+              image: securestream-ci:tested
+            worker:
+              image: securestream-ci:tested
+            reconciler:
+              image: securestream-ci:tested
+            edge_metrics:
+              image: securestream-ci:tested
+          YAML
+
+          export COMPOSE_FILE="$PWD/docker-compose.yml:$RUNNER_TEMP/ci-compose.yml"
+          echo "COMPOSE_FILE=$COMPOSE_FILE" >> "$GITHUB_ENV"
+
+          docker compose config --quiet
+          docker compose up -d --no-build --wait --wait-timeout 240
+          curl -fsS http://localhost:8080/healthz
+
+      - name: Authentication regression tests
+        run: python3 -u tests/integration/auth_smoke.py
+
+      - name: Administrator authorization tests
+        run: |
+          sleep 5
+          python3 -u tests/security/admin_smoke.py
+
+      - name: Async generation and credit safety tests
+        run: |
+          sleep 5
+          python3 -u tests/integration/jobs_smoke.py
+
+      - name: Edge security tests
+        run: |
+          sleep 5
+          python3 -u tests/security/edge_security_smoke.py --mode hardened
+
+      - name: Build candidate checksum
+        if: github.event_name == 'workflow_dispatch' && inputs.approve_release
+        run: |
+          cd "$RUNNER_TEMP/scan"
+          sha256sum api.tar > api.tar.sha256
+
+      - name: Preserve tested candidate
+        if: github.event_name == 'workflow_dispatch' && inputs.approve_release
+        uses: actions/upload-artifact@v4
+        with:
+          name: tested-candidate
+          path: |
+            ${{ runner.temp }}/scan/api.tar
+            ${{ runner.temp }}/scan/api.tar.sha256
+          retention-days: 3
+
+      - name: Cleanup isolated CI environment
+        if: always()
+        run: |
+          if [ -f .env ]; then
+            docker compose ps
+            docker compose down -v --remove-orphans
+          fi
+
+  release:
+    name: Manually Approved Release
+    needs: [security, build_test]
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.approve_release
+    runs-on: ubuntu-latest
+    environment: release-approval
+
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: tested-candidate
+          path: release
+
+      - name: Verify approved candidate
+        run: |
+          cd release
+          sha256sum -c api.tar.sha256
+          echo "Commit: $GITHUB_SHA" > release-manifest.txt
+          echo "Security checks: passed" >> release-manifest.txt
+          echo "Integration tests: passed" >> release-manifest.txt
+          echo "Manual approval: completed" >> release-manifest.txt
+
+      - name: Publish approved release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: securestream-approved-release
+          path: release/
+          retention-days: 7

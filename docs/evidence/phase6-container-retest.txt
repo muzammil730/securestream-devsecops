@@ -1,0 +1,10 @@
+===== CONTAINER SECURITY COMPARISON =====
+HIGH | Before: 54 | After: 54
+CRITICAL | Before: 0 | After: 0
+Total before: 54
+Total after: 54
+Fixable findings: 0
+
+===== REMAINING CRITICAL FINDINGS =====
+
+SUCCESS | Container security retest completed

@@ -1,13 +1,13 @@
-FROM python:3.12-slim
+FROM python@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
 WORKDIR /srv/app
 
-COPY requirements.txt .
+COPY requirements.lock.txt .
 
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.lock.txt
 
 RUN groupadd --gid 10001 appuser && \
     useradd --uid 10001 --gid 10001 \
