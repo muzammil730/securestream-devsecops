@@ -117,3 +117,23 @@ remain part of subsequent validation phases.
 - Admin authorization and privilege revocation verified.
 - Two security alerts triggered and delivered.
 - Fresh deployment verification pending in integration testing.
+
+## Phase 6 - CI/CD and release security: COMPLETED
+
+- Python dependency vulnerability audit passed.
+- Application container vulnerability scanning completed.
+- Base image digest and Python dependency versions pinned.
+- Non-root execution and dependency compatibility verified.
+- Automated secret, dependency and container security gates implemented.
+- Fresh infrastructure deployment and integration tests passed in CI.
+- Manual environment approval enforced and verified.
+- Approved release artifact generated.
+- 54 HIGH container findings remained in the local scan.
+- No available fixes were reported for those findings.
+- Residual risk documented for the local assessment demo.
+
+CI verification:
+https://github.com/muzammil730/securestream-devsecops/actions/runs/52998673217
+
+Manual release verification:
+https://github.com/muzammil730/securestream-devsecops/actions/runs/53000059508

@@ -76,3 +76,13 @@ AI assisted with WAF configuration, security controls,
 database migration, authorization, testing and documentation.
 The developer executed and verified tests locally.
 Initial failures and successful retests are retained as evidence.
+
+## Phase 6
+
+AI assistance was used for dependency locking, vulnerability
+scanning, security gate implementation, GitHub Actions workflows
+and release policy documentation.
+
+The developer executed local scans, reviewed findings,
+verified CI results and manually approved the assessment release.
+Unresolved vulnerability findings remain documented.
