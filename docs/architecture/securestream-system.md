@@ -1,63 +1,10 @@
 # SecureStream System Architecture
 
-~~~mermaid
-flowchart TD
-    U[User Browser] --> N
+![SecureStream system architecture](securestream-system.png)
 
-    subgraph EDGE[Edge Security Boundary]
-        N[Nginx - Rate Limiting]
-        W[ModSecurity WAF - OWASP CRS]
-        N --> W
-    end
+[Editable diagram source](securestream-system.svg)
 
-    subgraph BACKEND[Private Application Boundary]
-        A[FastAPI]
-        D[(PostgreSQL - RLS)]
-        R[(Redis Queue)]
-        C[Celery Worker]
-        J[Job Reconciler]
-        O[(Private Output Storage)]
-
-        A --> D
-        A --> R
-        R --> C
-        C --> D
-        C --> O
-        A -->|Read only| O
-        J --> D
-        J --> R
-    end
-
-    W --> A
-    N -->|Health check| A
-
-    subgraph MON[Observability Boundary]
-        E[Edge Metrics Collector]
-        P[Prometheus]
-        G[Grafana]
-        M[Alertmanager]
-        S[Playwright Synthetic Monitor]
-
-        E --> P
-        P --> G
-        P --> M
-    end
-
-    N -->|Sanitized edge events| E
-    A -->|Metrics| P
-    J -->|Worker and queue metrics| P
-    S -->|Browser journey| N
-    S -->|Synthetic metrics| P
-
-    subgraph CI[Release Trust Boundary]
-        GH[GitHub Actions]
-        SC[Secret Dependency Container Scans]
-        IT[Integration Tests]
-        AP[Manual Approval]
-        AR[Approved Release Artifact]
-        GH --> SC --> IT --> AP --> AR
-    end
-~~~
+Nginx sends sanitized events to the edge collector. Playwright exercises the frontend through Nginx. Prometheus scrapes the internal metric endpoints.
 
 ## Trust boundaries
 

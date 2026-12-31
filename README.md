@@ -168,7 +168,7 @@ docker compose --profile monitoring stop
 | Deliverable | Link |
 |---|---|
 | Architecture and trust boundaries | [Architecture](docs/architecture/securestream-system.md) |
-| Incident postmortem | [Report](docs/reports/incident-postmortem.md) / [PDF](docs/reports/incident-postmortem.pdf) |
+| Incident postmortem | [Report](docs/reports/incident-postmortem.md) / [Download PDF](https://github.com/muzammil730/securestream-devsecops/raw/refs/heads/main/docs/reports/incident-postmortem.pdf) |
 | Security assessment | [Security report](docs/reports/security-assessment.md) |
 | Performance comparison | [Performance report](docs/reports/performance-report.md) |
 | Incident response | [Runbook](docs/runbooks/security.md) |
