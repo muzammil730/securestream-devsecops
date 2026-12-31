@@ -1,0 +1,17 @@
+PASS | Unauthenticated admin access | 401
+PASS | Test account registration | 201
+PASS | Test account login | 200
+PASS | Test account registration | 201
+PASS | Test account login | 200
+PASS | Normal user denied administrator access | 403
+PASS | New account has no administrator access | 403
+PASS | Controlled test account promotion | admin
+PASS | Test administrator privileges revoked | user
+Traceback (most recent call last):
+  File "/home/muzammil/securestream-devsecops/tests/security/admin_smoke.py", line 98, in <module>
+    check("Administrator access permitted", status, 200)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/muzammil/securestream-devsecops/tests/security/admin_smoke.py", line 41, in check
+    assert actual == expected, (
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: Administrator access permitted: expected 200, received 500

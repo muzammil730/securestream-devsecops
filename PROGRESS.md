@@ -108,3 +108,12 @@ failures were documented and successfully retested.
 
 Individual operational and security alert firing tests
 remain part of subsequent validation phases.
+
+## Phase 5 - Security hardening: COMPLETED
+
+- OWASP WAF and API rate limiting verified.
+- Two security findings remediated.
+- Authentication and synthetic regression tests passed.
+- Admin authorization and privilege revocation verified.
+- Two security alerts triggered and delivered.
+- Fresh deployment verification pending in integration testing.

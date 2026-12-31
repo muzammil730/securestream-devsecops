@@ -1,0 +1,18 @@
+BEGIN
+DO
+GRANT
+GRANT
+GRANT
+DROP POLICY
+NOTICE:  policy "admin_stats_user_check" for relation "public.users" does not exist, skipping
+CREATE POLICY
+DROP POLICY
+NOTICE:  policy "admin_stats_job_read" for relation "public.jobs" does not exist, skipping
+CREATE POLICY
+CREATE FUNCTION
+GRANT
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+COMMIT

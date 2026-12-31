@@ -1,0 +1,13 @@
+TEST MODE | hardened
+TARGET | Local SecureStream application only
+CHECK | Application health | 200
+CHECK | Unauthenticated profile access | 401
+CHECK | XSS inspection marker | HTTP 403
+CHECK | SQL inspection marker | HTTP 403
+METRIC | Total requests | 30
+METRIC | Response distribution | {401: 17, 429: 13}
+METRIC | Burst duration | 0.299s
+METRIC | Rate-limited responses | 13
+PASS | Edge rate limiting enforced
+PASS | Suspicious request markers blocked
+SUCCESS | Edge security test completed

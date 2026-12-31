@@ -86,3 +86,23 @@ groups:
         annotations:
           summary: "Synthetic browser monitor unavailable or stale"
           action: "Check synthetic container health, browser dependencies and monitoring connectivity."
+
+  - name: securestream-edge-security
+    rules:
+      - alert: SecureStreamEdgeRateLimitSpike
+        expr: increase(securestream_edge_rate_limited_total[2m]) > 5
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: Excessive requests rejected by rate limiter
+          description: Review suspicious request bursts at the Nginx edge.
+
+      - alert: SecureStreamEdgeForbiddenSpike
+        expr: increase(securestream_edge_forbidden_total[2m]) > 3
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: Repeated forbidden responses at the edge
+          description: Review WAF and authorization events for suspicious activity.

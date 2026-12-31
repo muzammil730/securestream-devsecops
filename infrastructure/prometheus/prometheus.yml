@@ -12,6 +12,10 @@ rule_files:
   - /etc/prometheus/alerts.yml
 
 scrape_configs:
+  - job_name: edge
+    static_configs:
+      - targets: ["edge_metrics:9300"]
+
   - job_name: api
     metrics_path: /metrics
     static_configs:

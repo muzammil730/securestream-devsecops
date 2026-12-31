@@ -1,0 +1,15 @@
+PASS | Unauthenticated admin access | 401
+PASS | Test account registration | 201
+PASS | Test account login | 200
+PASS | Test account registration | 201
+PASS | Test account login | 200
+PASS | Normal user denied administrator access | 403
+PASS | New account has no administrator access | 403
+PASS | Controlled test account promotion | admin
+PASS | Administrator access permitted | 200
+PASS | Aggregate statistics only
+PASS | No sensitive account fields
+METRIC | Total jobs | 256
+PASS | Test administrator privileges revoked | user
+PASS | Previously issued admin token denied after demotion | 403
+SUCCESS | Admin authorization verified

@@ -1,0 +1,13 @@
+TEST MODE | baseline
+TARGET | Local SecureStream application only
+CHECK | Application health | 200
+CHECK | Unauthenticated profile access | 401
+CHECK | XSS inspection marker | HTTP 401
+CHECK | SQL inspection marker | HTTP 401
+METRIC | Total requests | 30
+METRIC | Response distribution | {401: 30}
+METRIC | Burst duration | 0.281s
+METRIC | Rate-limited responses | 0
+OBSERVATION | No edge request throttling observed
+OBSERVATION | Suspicious markers reached application authentication
+SUCCESS | Edge security test completed

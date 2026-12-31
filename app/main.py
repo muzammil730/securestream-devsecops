@@ -32,6 +32,9 @@ app.include_router(auth_router)
 from app.routes.jobs import router as jobs_router
 app.include_router(jobs_router)
 
+from app.routes.admin import router as admin_router
+app.include_router(admin_router)
+
 from app.observability import install_observability
 install_observability(app)
 

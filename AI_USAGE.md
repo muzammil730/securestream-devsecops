@@ -69,3 +69,10 @@ container logs, reproduced failures and validated fixes.
 
 All recorded measurements were obtained from actual
 local test executions.
+
+## Phase 5
+
+AI assisted with WAF configuration, security controls,
+database migration, authorization, testing and documentation.
+The developer executed and verified tests locally.
+Initial failures and successful retests are retained as evidence.

@@ -1,0 +1,15 @@
+PASS | Application health | 200
+PASS | User registration | 201
+PASS | Duplicate account rejection | 409
+PASS | Admin role injection rejected | 422
+PASS | Incorrect password rejected | 401
+PASS | Valid user login | 200
+PASS | Unauthenticated access rejected | 401
+PASS | Invalid token rejected | 401
+PASS | Authenticated profile access | 200
+PASS | Initial available credits | 100
+PASS | Default user role | user
+PASS | Correct profile | test-4186d7f037@example.com
+PASS | Password hash not exposed | False
+
+All authentication smoke tests passed.

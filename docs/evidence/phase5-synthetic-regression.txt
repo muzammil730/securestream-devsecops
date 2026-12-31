@@ -1,0 +1,5 @@
+{"timestamp": "2026-12-31T15:09:38.103422+00:00", "service": "synthetic", "event": "synthetic_passed", "job_id": "5e916f52-a17b-485e-a063-ca435aff5d51", "duration_seconds": 2.077}
+{"timestamp": "2026-12-31T15:10:37.568386+00:00", "service": "synthetic", "event": "synthetic_passed", "job_id": "f791ce1c-9184-4f4b-9b90-c50345115137", "duration_seconds": 1.548}
+{"timestamp": "2026-12-31T15:11:37.658956+00:00", "service": "synthetic", "event": "synthetic_passed", "job_id": "b8e928de-0b63-4eb5-8b5b-29a9c9dd5a25", "duration_seconds": 1.645}
+{"timestamp": "2026-12-31T15:12:37.570871+00:00", "service": "synthetic", "event": "synthetic_passed", "job_id": "f88bf44a-927b-455a-a591-2372f3a2589d", "duration_seconds": 1.566}
+{"timestamp": "2026-12-31T15:13:38.280270+00:00", "service": "synthetic", "event": "synthetic_passed", "job_id": "1fe9975c-52a5-4663-8219-4714033f4e47", "duration_seconds": 2.28}

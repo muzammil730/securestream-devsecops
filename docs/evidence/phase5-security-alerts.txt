@@ -1,0 +1,10 @@
+PASS | Prometheus edge scrape target UP
+WAITING | Establishing metric baseline
+METRIC | Forbidden responses | [403, 403, 403, 403, 403, 403]
+METRIC | Burst response distribution | {401: 17, 429: 13}
+WAITING | Prometheus and Alertmanager alerts
+PASS | Prometheus firing | SecureStreamEdgeForbiddenSpike
+PASS | Alertmanager received | SecureStreamEdgeForbiddenSpike
+PASS | Prometheus firing | SecureStreamEdgeRateLimitSpike
+PASS | Alertmanager received | SecureStreamEdgeRateLimitSpike
+SUCCESS | Both edge security alerts verified

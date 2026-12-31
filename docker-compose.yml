@@ -1,6 +1,49 @@
 name: securestream
 
 services:
+  edge_metrics:
+    build: .
+    command: ["python", "-m", "app.edge_metrics"]
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - inspection
+      - monitoring
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9300/metrics', timeout=2).close()"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  waf:
+    image: owasp/modsecurity-crs@sha256:9b03c9dc266f944e2383c8ed7d941ad02493cdc931b254122925d54e0861c76d
+    restart: unless-stopped
+    environment:
+      BACKEND: http://api:8000
+      PORT: "8080"
+      MODSEC_RULE_ENGINE: "On"
+      BLOCKING_PARANOIA: "1"
+      ANOMALY_INBOUND: "5"
+      MODSEC_REQ_BODY_ACCESS: "On"
+      MODSEC_RESP_BODY_ACCESS: "Off"
+      MODSEC_AUDIT_ENGINE: RelevantOnly
+      MODSEC_AUDIT_LOG_PARTS: AHZ
+      NGINX_WORKER_PROCESSES: "1"
+      RESOLVERS: "127.0.0.11"
+      RESOLVER_CONFIG: "valid=5s ipv6=off"
+      ACCESSLOG: /dev/null
+    depends_on:
+      api:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - edge
+      - inspection
+
 
   synthetic:
     build:
@@ -117,7 +160,12 @@ services:
       - ./infrastructure/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     networks:
       - edge
+      - inspection
     depends_on:
+      edge_metrics:
+        condition: service_healthy
+      waf:
+        condition: service_healthy
       api:
         condition: service_healthy
     cap_drop:
@@ -277,7 +325,7 @@ services:
       - private_outputs:/srv/app/outputs:ro
     networks:
       - backend
-      - edge
+      - inspection
 
     healthcheck:
       test:
@@ -291,6 +339,8 @@ services:
       start_period: 20s
 
 networks:
+  inspection:
+    internal: true
   monitoring:
     driver: bridge
   backend:
