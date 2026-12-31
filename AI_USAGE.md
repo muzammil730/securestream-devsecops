@@ -94,3 +94,11 @@ security smoke tests and documentation.
 
 The developer executed the tests locally and verified actual results.
 Performance improvements, latency trade-offs and limitations are reported.
+
+## Phase 8
+
+AI assistance was used to draft architecture documentation,
+incident postmortem, security assessment, README and PDF export.
+
+The developer captured actual screenshots and verified the
+documentation links and generated reports locally.
